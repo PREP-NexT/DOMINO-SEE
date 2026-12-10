@@ -6,14 +6,15 @@
         <link rel="prefetch" href="../../_static/logo.png" as="image">
         <link rel="prefetch" href="../../_static/logo_dark.png" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>dominosee.network - DOMINO-SEE Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=65f81627" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/notebook.css?v=d56e5f91" />
@@ -312,13 +313,13 @@
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">get link from threshold</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="get_link_from_threshold">
 <a class="viewcode-back" href="../../api/generated/dominosee.network.get_link_from_threshold.html#dominosee.network.get_link_from_threshold">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_link_from_threshold</span><span class="p">(</span><span class="n">da_sig</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the link from threshold DataArray</span>
 
 <span class="sd">    Parameters</span>
@@ -332,19 +333,19 @@
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Boolean DataArray where True indicates a link</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">da_link</span> <span class="o">=</span> <span class="n">da_sig</span> <span class="o">&gt;=</span> <span class="n">threshold</span>
     <span class="k">return</span> <span class="n">da_link</span></div>
 
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">get link from significance</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="get_link_from_significance">
 <a class="viewcode-back" href="../../api/generated/dominosee.network.get_link_from_significance.html#dominosee.network.get_link_from_significance">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_link_from_significance</span><span class="p">(</span><span class="n">da_sig</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">p_threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the link from significance DataArray</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -358,7 +359,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Boolean DataArray where True indicates a link</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># get link</span>
     <span class="n">da_link</span> <span class="o">=</span> <span class="n">da_sig</span> <span class="o">&lt;=</span> <span class="n">p_threshold</span>
     <span class="k">return</span> <span class="n">da_link</span></div>
@@ -367,7 +368,7 @@
 <div class="viewcode-block" id="get_link_from_confidence">
 <a class="viewcode-back" href="../../api/generated/dominosee.network.get_link_from_confidence.html#dominosee.network.get_link_from_confidence">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_link_from_confidence</span><span class="p">(</span><span class="n">da_conf</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">confidence_level</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the link from confidence DataArray</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -381,20 +382,20 @@
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Boolean DataArray where True indicates a link</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># get link</span>
     <span class="n">da_link</span> <span class="o">=</span> <span class="n">da_conf</span> <span class="o">&gt;=</span> <span class="n">confidence_level</span>
     <span class="k">return</span> <span class="n">da_link</span></div>
 
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">get link from quantile</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="get_link_from_quantile">
 <a class="viewcode-back" href="../../api/generated/dominosee.network.get_link_from_quantile.html#dominosee.network.get_link_from_quantile">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_link_from_quantile</span><span class="p">(</span><span class="n">da_quant</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the link from quantile DataArray</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -408,7 +409,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Boolean DataArray where True indicates a link</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># get global quantile</span>
     <span class="n">quant</span> <span class="o">=</span> <span class="n">da_quant</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
     <span class="c1"># get link</span>
@@ -417,13 +418,13 @@
 
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">get link from critical values</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="get_link_from_critical_values">
 <a class="viewcode-back" href="../../api/generated/dominosee.network.get_link_from_critical_values.html#dominosee.network.get_link_from_critical_values">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_link_from_critical_values</span><span class="p">(</span><span class="n">da_valu</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">critical_value</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">rule</span><span class="o">=</span><span class="s2">&quot;greater&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_link_from_critical_values</span><span class="p">(</span><span class="n">da_valu</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">critical_value</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">rule</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the link from critical values DataArray</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -433,19 +434,19 @@
 <span class="sd">    critical_value : xr.DataArray</span>
 <span class="sd">        DataArray containing the critical values</span>
 <span class="sd">    rule : str, optional</span>
-<span class="sd">        Comparison rule, either &quot;greater&quot; or &quot;greater_equal&quot; (default: &quot;greater&quot;)</span>
+<span class="sd">        Comparison rule, either "greater" or "greater_equal" (default: "greater")</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Boolean DataArray where True indicates a link</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">rule</span> <span class="o">==</span> <span class="s2">&quot;greater&quot;</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">rule</span> <span class="o">==</span> <span class="s2">"greater"</span><span class="p">:</span>
         <span class="n">da_link</span> <span class="o">=</span> <span class="n">da_valu</span> <span class="o">&gt;</span> <span class="n">critical_value</span>
-    <span class="k">elif</span> <span class="n">rule</span> <span class="o">==</span> <span class="s2">&quot;greater_equal&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">rule</span> <span class="o">==</span> <span class="s2">"greater_equal"</span><span class="p">:</span>
         <span class="n">da_link</span> <span class="o">=</span> <span class="n">da_valu</span> <span class="o">&gt;=</span> <span class="n">critical_value</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;rule must be either &#39;greater&#39; or &#39;greater_equal&#39;&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rule must be either 'greater' or 'greater_equal'"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">da_link</span></div>
 
 </pre></div>
@@ -488,15 +489,15 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=9e72d6e9"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=30646c52"></script>
     <script src="../../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     </body>
 </html>

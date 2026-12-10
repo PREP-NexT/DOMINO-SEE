@@ -6,14 +6,15 @@
         <link rel="prefetch" href="../../_static/logo.png" as="image">
         <link rel="prefetch" href="../../_static/logo_dark.png" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>dominosee.eventorize - DOMINO-SEE Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=65f81627" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/notebook.css?v=d56e5f91" />
@@ -315,14 +316,14 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;get_event&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;get_event_percentile&#39;</span><span class="p">,</span>
+    <span class="s1">'get_event'</span><span class="p">,</span>
+    <span class="s1">'get_event_percentile'</span><span class="p">,</span>
 <span class="p">]</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Event selection</span>
 <span class="sd"># TODO: 事件选择当中很多任务已经在xclim中实现</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="_select_burst">
 <a class="viewcode-back" href="../../api/generated/dominosee.eventorize._select_burst.html#dominosee.eventorize._select_burst">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_select_burst</span><span class="p">(</span><span class="n">te</span><span class="p">):</span>
@@ -372,7 +373,7 @@
 <div class="viewcode-block" id="select_start_consecutive">
 <a class="viewcode-back" href="../../api/generated/dominosee.eventorize.select_start_consecutive.html#dominosee.eventorize.select_start_consecutive">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">select_start_consecutive</span><span class="p">(</span><span class="n">event_bool</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Select the first period of each consecutive event along the time dimension.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -386,25 +387,25 @@
 <span class="sd">    -------</span>
 <span class="sd">    xarray.DataArray</span>
 <span class="sd">        DataArray with the selected first period values</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="n">event_bool</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">bool</span><span class="p">,</span> <span class="s2">&quot;Event time series (event_bool) should be boolean&quot;</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="n">event_bool</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">bool</span><span class="p">,</span> <span class="s2">"Event time series (event_bool) should be boolean"</span>
     
     <span class="c1"># TODO: 处理输入数据不连续的情况，先补充成连续的再计算再还原</span>
     <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
         <span class="n">_start_consecutive</span><span class="p">,</span>
         <span class="n">event_bool</span><span class="p">,</span>
-        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;time&quot;</span><span class="p">]],</span>
-        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;time&quot;</span><span class="p">]],</span>
+        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">"time"</span><span class="p">]],</span>
+        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s2">"time"</span><span class="p">]],</span>
         <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;parallelized&#39;</span><span class="p">,</span>
-        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;period&quot;</span><span class="p">:</span> <span class="n">period</span><span class="p">}</span>
+        <span class="n">dask</span><span class="o">=</span><span class="s1">'parallelized'</span><span class="p">,</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"period"</span><span class="p">:</span> <span class="n">period</span><span class="p">}</span>
     <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="select_end_consecutive">
 <a class="viewcode-back" href="../../api/generated/dominosee.eventorize.select_end_consecutive.html#dominosee.eventorize.select_end_consecutive">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">select_end_consecutive</span><span class="p">(</span><span class="n">event_bool</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Select the last period of each consecutive event along the time dimension.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -418,39 +419,39 @@
 <span class="sd">    -------</span>
 <span class="sd">    xarray.DataArray</span>
 <span class="sd">        DataArray with the selected end period values</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="n">event_bool</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">bool</span><span class="p">,</span> <span class="s2">&quot;Event time series (event_bool) should be boolean&quot;</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="n">event_bool</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">bool</span><span class="p">,</span> <span class="s2">"Event time series (event_bool) should be boolean"</span>
     
     <span class="k">return</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
         <span class="n">_end_consecutive</span><span class="p">,</span>
         <span class="n">event_bool</span><span class="p">,</span>
-        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
-        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
+        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
+        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
         <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;parallelized&#39;</span><span class="p">,</span>
-        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;period&quot;</span><span class="p">:</span> <span class="n">period</span><span class="p">}</span>
+        <span class="n">dask</span><span class="o">=</span><span class="s1">'parallelized'</span><span class="p">,</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"period"</span><span class="p">:</span> <span class="n">period</span><span class="p">}</span>
     <span class="p">)</span></div>
 
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Extreme definitions</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="cut_single_threshold">
 <a class="viewcode-back" href="../../api/generated/dominosee.eventorize.cut_single_threshold.html#dominosee.eventorize.cut_single_threshold">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">cut_single_threshold</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">th</span><span class="p">,</span> <span class="n">extreme</span><span class="o">=</span><span class="s2">&quot;above&quot;</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select_period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cut_single_threshold</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">th</span><span class="p">,</span> <span class="n">extreme</span><span class="o">=</span><span class="s2">"above"</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select_period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Apply cut_single_threshold to an xarray DataArray.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    ts : xarray.DataArray</span>
-<span class="sd">        DataArray containing data with dimension &#39;time&#39;</span>
+<span class="sd">        DataArray containing data with dimension 'time'</span>
 <span class="sd">    th : float</span>
 <span class="sd">        Threshold value</span>
-<span class="sd">    extreme : {&#39;above&#39;, &#39;below&#39;}, optional</span>
-<span class="sd">        Whether to select values above or below the threshold, by default &quot;above&quot;</span>
-<span class="sd">    select : {&#39;burst&#39;, &#39;wane&#39;, &#39;start&#39;, &#39;end&#39;}, optional</span>
+<span class="sd">    extreme : {'above', 'below'}, optional</span>
+<span class="sd">        Whether to select values above or below the threshold, by default "above"</span>
+<span class="sd">    select : {'burst', 'wane', 'start', 'end'}, optional</span>
 <span class="sd">        Type of event selection, by default None</span>
 <span class="sd">    select_period : int, optional</span>
 <span class="sd">        Number of time steps to select from the beginning or end of each event, by default None</span>
@@ -459,30 +460,30 @@
 <span class="sd">    -------</span>
 <span class="sd">    xarray.DataArray</span>
 <span class="sd">        DataArray with the events in datatype bool</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="n">extreme</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;above&quot;</span><span class="p">,</span> <span class="s2">&quot;below&quot;</span><span class="p">],</span> <span class="s2">&quot;extreme should be &#39;above&#39; or &#39;below&#39;&quot;</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="n">extreme</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"above"</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">],</span> <span class="s2">"extreme should be 'above' or 'below'"</span>
 
-    <span class="k">if</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">&quot;above&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">"above"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">ts</span> <span class="o">&gt;=</span> <span class="n">th</span>
-    <span class="k">elif</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">&quot;below&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">"below"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">ts</span> <span class="o">&lt;=</span> <span class="n">th</span>
     
     <span class="n">select_period</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">select_period</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">select</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">select_period</span>
     
-    <span class="k">if</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;burst&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"burst"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">_select_burst</span><span class="p">(</span><span class="n">te</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;wane&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"wane"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">_select_wane</span><span class="p">(</span><span class="n">te</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;start&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"start"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">select_start_consecutive</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="n">select_period</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;end&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"end"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">select_end_consecutive</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="n">select_period</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">te</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">cut_single_percentile</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">extreme</span><span class="o">=</span><span class="s2">&quot;above&quot;</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select_period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cut_single_percentile</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">extreme</span><span class="o">=</span><span class="s2">"above"</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select_period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Apply percentile-based threshold to a time series.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -491,9 +492,9 @@
 <span class="sd">        Time series data</span>
 <span class="sd">    q : float</span>
 <span class="sd">        Percentile value (0-1)</span>
-<span class="sd">    extreme : {&#39;above&#39;, &#39;below&#39;}, optional</span>
-<span class="sd">        Whether to select values above or below the percentile threshold, by default &quot;above&quot;</span>
-<span class="sd">    select : {&#39;burst&#39;, &#39;wane&#39;, &#39;start&#39;, &#39;end&#39;}, optional</span>
+<span class="sd">    extreme : {'above', 'below'}, optional</span>
+<span class="sd">        Whether to select values above or below the percentile threshold, by default "above"</span>
+<span class="sd">    select : {'burst', 'wane', 'start', 'end'}, optional</span>
 <span class="sd">        Type of event selection, by default None</span>
 <span class="sd">    select_period : int, optional</span>
 <span class="sd">        Number of time steps to select from the beginning or end of each event, by default None</span>
@@ -502,51 +503,51 @@
 <span class="sd">    -------</span>
 <span class="sd">    numpy.ndarray or xarray.DataArray</span>
 <span class="sd">        Boolean array indicating events</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="n">extreme</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;above&quot;</span><span class="p">,</span> <span class="s2">&quot;below&quot;</span><span class="p">],</span> <span class="s2">&quot;extreme should be &#39;above&#39; or &#39;below&#39;&quot;</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="n">extreme</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"above"</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">],</span> <span class="s2">"extreme should be 'above' or 'below'"</span>
     
     <span class="c1"># Calculate threshold as percentile for this specific time series</span>
     <span class="n">threshold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanquantile</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
     
-    <span class="k">if</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">&quot;above&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">"above"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">ts</span> <span class="o">&gt;=</span> <span class="n">threshold</span>
-    <span class="k">elif</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">&quot;below&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">extreme</span> <span class="o">==</span> <span class="s2">"below"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">ts</span> <span class="o">&lt;=</span> <span class="n">threshold</span>
     
     <span class="n">select_period</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">select_period</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">select</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">select_period</span>
     
-    <span class="k">if</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;burst&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"burst"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">_select_burst</span><span class="p">(</span><span class="n">te</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;wane&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"wane"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">_select_wane</span><span class="p">(</span><span class="n">te</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;start&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"start"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">select_start_consecutive</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="n">select_period</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">&quot;end&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">select</span> <span class="o">==</span> <span class="s2">"end"</span><span class="p">:</span>
         <span class="n">te</span> <span class="o">=</span> <span class="n">select_end_consecutive</span><span class="p">(</span><span class="n">te</span><span class="p">,</span> <span class="n">select_period</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">te</span>
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Exposed API to DataArray</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <div class="viewcode-block" id="get_event">
 <a class="viewcode-back" href="../../api/generated/dominosee.eventorize.get_event.html#dominosee.eventorize.get_event">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_event</span><span class="p">(</span><span class="n">da</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">extreme</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> 
               <span class="n">event_name</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select_period</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Apply get_event to an xarray DataArray.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    da : xarray.DataArray</span>
-<span class="sd">        DataArray containing data with dimension &#39;time&#39;</span>
+<span class="sd">        DataArray containing data with dimension 'time'</span>
 <span class="sd">    threshold : float</span>
 <span class="sd">        Threshold value</span>
-<span class="sd">    extreme : {&#39;above&#39;, &#39;below&#39;}, optional</span>
-<span class="sd">        Whether to select values above or below the threshold, by default &quot;above&quot;</span>
+<span class="sd">    extreme : {'above', 'below'}, optional</span>
+<span class="sd">        Whether to select values above or below the threshold, by default "above"</span>
 <span class="sd">    event_name : str, optional</span>
-<span class="sd">        Name of the event, by default &quot;event&quot;</span>
-<span class="sd">    select : {&#39;burst&#39;, &#39;wane&#39;, &#39;start&#39;, &#39;end&#39;}, optional</span>
+<span class="sd">        Name of the event, by default "event"</span>
+<span class="sd">    select : {'burst', 'wane', 'start', 'end'}, optional</span>
 <span class="sd">        Type of event selection, by default None</span>
 <span class="sd">    select_period : int, optional</span>
 <span class="sd">        Number of time steps to select from the beginning or end of each event, by default None</span>
@@ -555,49 +556,49 @@
 <span class="sd">    -------</span>
 <span class="sd">    xarray.DataArray</span>
 <span class="sd">        DataArray with the events in datatype bool</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">event_name</span> <span class="o">=</span> <span class="s2">&quot;event&quot;</span> <span class="k">if</span> <span class="n">event_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">event_name</span>
+<span class="sd">    """</span>
+    <span class="n">event_name</span> <span class="o">=</span> <span class="s2">"event"</span> <span class="k">if</span> <span class="n">event_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">event_name</span>
     <span class="n">da</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
         <span class="n">cut_single_threshold</span><span class="p">,</span>
         <span class="n">da</span><span class="p">,</span>
-        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
-        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
+        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
+        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
         <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;parallelized&#39;</span><span class="p">,</span>
-        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="n">threshold</span><span class="p">,</span> <span class="s2">&quot;extreme&quot;</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span> <span class="s2">&quot;select&quot;</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span> <span class="s2">&quot;select_period&quot;</span><span class="p">:</span> <span class="n">select_period</span><span class="p">}</span>
+        <span class="n">dask</span><span class="o">=</span><span class="s1">'parallelized'</span><span class="p">,</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"th"</span><span class="p">:</span> <span class="n">threshold</span><span class="p">,</span> <span class="s2">"extreme"</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span> <span class="s2">"select_period"</span><span class="p">:</span> <span class="n">select_period</span><span class="p">}</span>
     <span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">event_name</span><span class="p">)</span>
 
     <span class="n">da</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;threshold&quot;</span><span class="p">:</span> <span class="n">threshold</span><span class="p">,</span>
-        <span class="s2">&quot;extreme&quot;</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span>
-        <span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">event_name</span><span class="si">}</span><span class="s2"> events&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Events with </span><span class="si">{</span><span class="n">threshold</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">extreme</span><span class="si">}</span><span class="s2"> threshold&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;event_name&quot;</span><span class="p">:</span> <span class="n">event_name</span><span class="p">,</span>
-        <span class="s2">&quot;select&quot;</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span>
-        <span class="s2">&quot;select_period&quot;</span><span class="p">:</span> <span class="n">select_period</span>
+        <span class="s2">"threshold"</span><span class="p">:</span> <span class="n">threshold</span><span class="p">,</span>
+        <span class="s2">"extreme"</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span>
+        <span class="s2">"long_name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event_name</span><span class="si">}</span><span class="s2"> events"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Events with </span><span class="si">{</span><span class="n">threshold</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">extreme</span><span class="si">}</span><span class="s2"> threshold"</span><span class="p">,</span>
+        <span class="s2">"event_name"</span><span class="p">:</span> <span class="n">event_name</span><span class="p">,</span>
+        <span class="s2">"select"</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span>
+        <span class="s2">"select_period"</span><span class="p">:</span> <span class="n">select_period</span>
     <span class="p">}</span>
     <span class="k">return</span> <span class="n">da</span></div>
 
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">get_event_percentile</span><span class="p">(</span><span class="n">da</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">percentile</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">extreme</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s2">&quot;above&quot;</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_event_percentile</span><span class="p">(</span><span class="n">da</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">percentile</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">extreme</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s2">"above"</span><span class="p">,</span>
                         <span class="n">event_name</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">select_period</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Apply percentile-based event detection to an xarray DataArray. The percentile threshold</span>
 <span class="sd">    is calculated separately for each spatial point.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    da : xarray.DataArray</span>
-<span class="sd">        DataArray containing data with dimension &#39;time&#39;</span>
+<span class="sd">        DataArray containing data with dimension 'time'</span>
 <span class="sd">    percentile : float</span>
 <span class="sd">        Percentile value between 0 and 1 to use as threshold</span>
-<span class="sd">    extreme : {&#39;above&#39;, &#39;below&#39;}, optional</span>
-<span class="sd">        Whether to select values above or below the percentile threshold, by default &quot;above&quot;</span>
+<span class="sd">    extreme : {'above', 'below'}, optional</span>
+<span class="sd">        Whether to select values above or below the percentile threshold, by default "above"</span>
 <span class="sd">    event_name : str, optional</span>
-<span class="sd">        Name of the event, by default &quot;event&quot;</span>
-<span class="sd">    select : {&#39;burst&#39;, &#39;wane&#39;, &#39;start&#39;, &#39;end&#39;}, optional</span>
+<span class="sd">        Name of the event, by default "event"</span>
+<span class="sd">    select : {'burst', 'wane', 'start', 'end'}, optional</span>
 <span class="sd">        Type of event selection, by default None</span>
 <span class="sd">    select_period : int, optional</span>
 <span class="sd">        Number of time steps to select from the beginning or end of each event, by default None</span>
@@ -606,37 +607,37 @@
 <span class="sd">    -------</span>
 <span class="sd">    xarray.DataArray</span>
 <span class="sd">        DataArray with the events in datatype bool</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">percentile</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;percentile must be between 0 and 1&quot;</span>
-    <span class="n">event_name</span> <span class="o">=</span> <span class="s2">&quot;event&quot;</span> <span class="k">if</span> <span class="n">event_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">event_name</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">percentile</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"percentile must be between 0 and 1"</span>
+    <span class="n">event_name</span> <span class="o">=</span> <span class="s2">"event"</span> <span class="k">if</span> <span class="n">event_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">event_name</span>
     
     <span class="n">da</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
         <span class="n">cut_single_percentile</span><span class="p">,</span>
         <span class="n">da</span><span class="p">,</span>
-        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
-        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
+        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
+        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
         <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;parallelized&#39;</span><span class="p">,</span>
-        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="n">percentile</span><span class="p">,</span> <span class="s2">&quot;extreme&quot;</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span> <span class="s2">&quot;select&quot;</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span> <span class="s2">&quot;select_period&quot;</span><span class="p">:</span> <span class="n">select_period</span><span class="p">}</span>
+        <span class="n">dask</span><span class="o">=</span><span class="s1">'parallelized'</span><span class="p">,</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="n">percentile</span><span class="p">,</span> <span class="s2">"extreme"</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span> <span class="s2">"select_period"</span><span class="p">:</span> <span class="n">select_period</span><span class="p">}</span>
     <span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">event_name</span><span class="p">)</span>
 
     <span class="n">da</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;percentile&quot;</span><span class="p">:</span> <span class="n">percentile</span><span class="p">,</span>
-        <span class="s2">&quot;extreme&quot;</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span>
-        <span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">event_name</span><span class="si">}</span><span class="s2"> events&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Events with </span><span class="si">{</span><span class="n">percentile</span><span class="si">}</span><span class="s2"> percentile </span><span class="si">{</span><span class="n">extreme</span><span class="si">}</span><span class="s2"> threshold&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;event_name&quot;</span><span class="p">:</span> <span class="n">event_name</span><span class="p">,</span>
-        <span class="s2">&quot;select&quot;</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span>
-        <span class="s2">&quot;select_period&quot;</span><span class="p">:</span> <span class="n">select_period</span>
+        <span class="s2">"percentile"</span><span class="p">:</span> <span class="n">percentile</span><span class="p">,</span>
+        <span class="s2">"extreme"</span><span class="p">:</span> <span class="n">extreme</span><span class="p">,</span>
+        <span class="s2">"long_name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event_name</span><span class="si">}</span><span class="s2"> events"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Events with </span><span class="si">{</span><span class="n">percentile</span><span class="si">}</span><span class="s2"> percentile </span><span class="si">{</span><span class="n">extreme</span><span class="si">}</span><span class="s2"> threshold"</span><span class="p">,</span>
+        <span class="s2">"event_name"</span><span class="p">:</span> <span class="n">event_name</span><span class="p">,</span>
+        <span class="s2">"select"</span><span class="p">:</span> <span class="n">select</span><span class="p">,</span>
+        <span class="s2">"select_period"</span><span class="p">:</span> <span class="n">select_period</span>
     <span class="p">}</span>
     <span class="k">return</span> <span class="n">da</span>
 
 
-<span class="c1"># &quot;&quot;&quot;</span>
+<span class="c1"># """</span>
 <span class="c1"># Event layer processor</span>
-<span class="c1"># &quot;&quot;&quot;</span>
+<span class="c1"># """</span>
 <span class="c1"># def merge_layers(da_list: list) -&gt; xr.Dataset:</span>
-<span class="c1">#     ds = xr.merge(da_list, combine_attrs=&quot;drop_conflicts&quot;)</span>
+<span class="c1">#     ds = xr.merge(da_list, combine_attrs="drop_conflicts")</span>
 <span class="c1">#     return ds</span>
 
 <span class="c1"># def events_to_layer(da_list: Union[xr.DataArray, List]) -&gt; xr.Dataset:</span>
@@ -645,23 +646,23 @@
 <span class="c1">#     elif isinstance(da_list, (list, tuple)):</span>
 <span class="c1">#         ds = merge_layers(da_list)</span>
 <span class="c1">#     else:</span>
-<span class="c1">#         raise ValueError(&quot;da_list should be one or a list of xarray.DataArray of events&quot;)</span>
+<span class="c1">#         raise ValueError("da_list should be one or a list of xarray.DataArray of events")</span>
 <span class="c1">#     return ds</span>
 
 
-<span class="c1"># &quot;&quot;&quot;</span>
+<span class="c1"># """</span>
 <span class="c1"># Calculate properties</span>
-<span class="c1"># &quot;&quot;&quot;</span>
+<span class="c1"># """</span>
 <span class="c1"># def durations(te):</span>
-<span class="c1">#     du_num = np.concatenate([[len(list(j)) for i, j in groupby(x) if i] for x in te]).astype(&#39;uint16&#39;)</span>
-<span class="c1">#     due = np.zeros_like(te, dtype=&#39;uint16&#39;)</span>
+<span class="c1">#     du_num = np.concatenate([[len(list(j)) for i, j in groupby(x) if i] for x in te]).astype('uint16')</span>
+<span class="c1">#     due = np.zeros_like(te, dtype='uint16')</span>
 <span class="c1">#     due[te] = np.repeat(du_num, du_num)</span>
 <span class="c1">#     return due</span>
 
 
-<span class="c1"># &quot;&quot;&quot;</span>
+<span class="c1"># """</span>
 <span class="c1"># The following are the obsolette versions lack of flexibility</span>
-<span class="c1"># &quot;&quot;&quot;</span>
+<span class="c1"># """</span>
 <span class="c1"># def drought_time(ts, th, burst=False):  # events</span>
 <span class="c1">#     te = ts &lt;= th  # time of events</span>
 <span class="c1">#     if burst:</span>
@@ -724,15 +725,15 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=9e72d6e9"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=30646c52"></script>
     <script src="../../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     </body>
 </html>

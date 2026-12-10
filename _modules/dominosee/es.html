@@ -6,14 +6,15 @@
         <link rel="prefetch" href="../../_static/logo.png" as="image">
         <link rel="prefetch" href="../../_static/logo_dark.png" as="image">
 
-    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>dominosee.es - DOMINO-SEE Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=65f81627" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/notebook.css?v=d56e5f91" />
@@ -321,7 +322,7 @@
 <div class="viewcode-block" id="_event_sync">
 <a class="viewcode-back" href="../../api/generated/dominosee.es._event_sync.html#dominosee.es._event_sync">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_event_sync</span><span class="p">(</span><span class="n">ew</span><span class="p">,</span> <span class="n">ed</span><span class="p">,</span> <span class="n">ewdiff</span><span class="p">,</span> <span class="n">eddiff</span><span class="p">,</span> <span class="n">noepw</span><span class="p">,</span> <span class="n">noepd</span><span class="p">,</span> <span class="n">tm</span><span class="p">,</span> <span class="n">output_dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate event synchronization between two sets of events.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -347,7 +348,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    es : array</span>
 <span class="sd">        Event synchronization matrix</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">nodesA</span> <span class="o">=</span> <span class="n">ew</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">nodesB</span> <span class="o">=</span> <span class="n">ed</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -398,7 +399,7 @@
 <div class="viewcode-block" id="_extract_event_positions">
 <a class="viewcode-back" href="../../api/generated/dominosee.es._extract_event_positions.html#dominosee.es._extract_event_positions">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_extract_event_positions</span><span class="p">(</span><span class="n">binary_series</span><span class="p">,</span> <span class="n">time_indices</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Extract event positions with fixed output size, converting to time indices</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -414,7 +415,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    ndarray</span>
 <span class="sd">        Event positions (time indices) with fixed output size</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># TODO: using VLType for event timing extraction if xarray supports VLType</span>
     
     <span class="c1"># Initialize positions array with sentinel value</span>
@@ -435,14 +436,14 @@
 <div class="viewcode-block" id="_DataArrayTime_to_timeindex">
 <a class="viewcode-back" href="../../api/generated/dominosee.es._DataArrayTime_to_timeindex.html#dominosee.es._DataArrayTime_to_timeindex">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_DataArrayTime_to_timeindex</span><span class="p">(</span><span class="n">dt_index</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">reference_date</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">cftime</span><span class="o">.</span><span class="n">datetime</span><span class="p">],</span> <span class="n">freq</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">freq</span> <span class="o">==</span> <span class="s1">&#39;D&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">freq</span> <span class="o">==</span> <span class="s1">'D'</span><span class="p">:</span>
         <span class="n">time_indices</span> <span class="o">=</span> <span class="p">(</span><span class="n">dt_index</span> <span class="o">-</span> <span class="n">reference_date</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span><span class="o">.</span><span class="n">values</span>
-    <span class="k">elif</span> <span class="n">freq</span> <span class="o">==</span> <span class="s1">&#39;W&#39;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">freq</span> <span class="o">==</span> <span class="s1">'W'</span><span class="p">:</span>
         <span class="n">time_indices</span> <span class="o">=</span> <span class="p">((</span><span class="n">dt_index</span> <span class="o">-</span> <span class="n">reference_date</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span> <span class="o">//</span> <span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
-    <span class="k">elif</span> <span class="n">freq</span> <span class="o">==</span> <span class="s1">&#39;M&#39;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">freq</span> <span class="o">==</span> <span class="s1">'M'</span><span class="p">:</span>
         <span class="c1"># Convert timestamps to periods and calculate month difference</span>
         <span class="n">time_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
-            <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;M&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">ordinal</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">reference_date</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;M&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">ordinal</span><span class="p">)</span>
+            <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'M'</span><span class="p">)</span><span class="o">.</span><span class="n">ordinal</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">(</span><span class="n">reference_date</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'M'</span><span class="p">)</span><span class="o">.</span><span class="n">ordinal</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">dt</span> <span class="ow">in</span> <span class="n">dt_index</span>
         <span class="p">])</span>
     <span class="k">else</span><span class="p">:</span>
@@ -455,7 +456,7 @@
 <div class="viewcode-block" id="get_event_positions">
 <a class="viewcode-back" href="../../api/generated/dominosee.es.get_event_positions.html#dominosee.es.get_event_positions">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_event_positions</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="n">reference_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Extract event positions from binary time series and convert to time indices</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -471,17 +472,17 @@
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Event positions (time indices) for each location</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     
     <span class="c1"># Get max possible events across all locations</span>
-    <span class="n">event_counts</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">)</span>
+    <span class="n">event_counts</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">'time'</span><span class="p">)</span>
     <span class="n">max_events</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">event_counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 
     <span class="c1"># Infer frequency from time dimension</span>
     <span class="k">if</span> <span class="n">freq</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">freq</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">infer_freq</span><span class="p">(</span><span class="n">da</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">freq</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;MS&quot;</span><span class="p">,</span> <span class="s2">&quot;ME&quot;</span><span class="p">]:</span> 
-            <span class="n">freq</span> <span class="o">=</span> <span class="s2">&quot;M&quot;</span>
+        <span class="k">if</span> <span class="n">freq</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"MS"</span><span class="p">,</span> <span class="s2">"ME"</span><span class="p">]:</span> 
+            <span class="n">freq</span> <span class="o">=</span> <span class="s2">"M"</span>
     
     <span class="c1"># Get time indices from da.time</span>
     <span class="n">dt_index</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">time</span>
@@ -494,13 +495,13 @@
     <span class="n">result</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
         <span class="n">_extract_event_positions</span><span class="p">,</span>
         <span class="n">da</span><span class="p">,</span>
-        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;time&#39;</span><span class="p">]],</span>
-        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;event&#39;</span><span class="p">]],</span>
+        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'time'</span><span class="p">]],</span>
+        <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="s1">'event'</span><span class="p">]],</span>
         <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;parallelized&#39;</span><span class="p">,</span>
+        <span class="n">dask</span><span class="o">=</span><span class="s1">'parallelized'</span><span class="p">,</span>
         <span class="n">output_dtypes</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">],</span>
-        <span class="n">dask_gufunc_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;output_sizes&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;event&#39;</span><span class="p">:</span> <span class="n">max_events</span><span class="p">}},</span>
-        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;max_count&#39;</span><span class="p">:</span> <span class="n">max_events</span><span class="p">,</span> <span class="s1">&#39;time_indices&#39;</span><span class="p">:</span> <span class="n">time_indices</span><span class="p">}</span>  <span class="c1"># Pass max_events to all function calls</span>
+        <span class="n">dask_gufunc_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'output_sizes'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'event'</span><span class="p">:</span> <span class="n">max_events</span><span class="p">}},</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'max_count'</span><span class="p">:</span> <span class="n">max_events</span><span class="p">,</span> <span class="s1">'time_indices'</span><span class="p">:</span> <span class="n">time_indices</span><span class="p">}</span>  <span class="c1"># Pass max_events to all function calls</span>
     <span class="p">)</span>
     
     <span class="c1"># Add event dimension coordinates</span>
@@ -508,8 +509,8 @@
     
     <span class="c1"># Create dataset with results</span>
     <span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">({</span>
-        <span class="s1">&#39;event_positions&#39;</span><span class="p">:</span> <span class="n">result</span><span class="p">,</span>
-        <span class="s1">&#39;event_count&#39;</span><span class="p">:</span> <span class="n">event_counts</span>
+        <span class="s1">'event_positions'</span><span class="p">:</span> <span class="n">result</span><span class="p">,</span>
+        <span class="s1">'event_count'</span><span class="p">:</span> <span class="n">event_counts</span>
     <span class="p">})</span>
     
     <span class="k">return</span> <span class="n">ds</span></div>
@@ -519,7 +520,7 @@
 <div class="viewcode-block" id="get_event_time_differences">
 <a class="viewcode-back" href="../../api/generated/dominosee.es.get_event_time_differences.html#dominosee.es.get_event_time_differences">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_event_time_differences</span><span class="p">(</span><span class="n">da_positions</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">event_counts</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate time differences between consecutive events for each location.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -534,13 +535,13 @@
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Time differences between consecutive events for each location.</span>
 <span class="sd">        The first event at each location will have NaN as its time difference.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># If event_counts is not provided, calculate it from the positions</span>
     <span class="c1"># We need to identify valid events (those that are not -1 or sentinel values)</span>
     <span class="k">if</span> <span class="n">event_counts</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># Assuming -1 or negative values are used as sentinel values for non-events</span>
         <span class="n">valid_events</span> <span class="o">=</span> <span class="n">da_positions</span> <span class="o">&gt;=</span> <span class="mi">0</span>
-        <span class="n">event_counts</span> <span class="o">=</span> <span class="n">valid_events</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">&#39;event&#39;</span><span class="p">)</span>
+        <span class="n">event_counts</span> <span class="o">=</span> <span class="n">valid_events</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">'event'</span><span class="p">)</span>
     
     <span class="c1"># Create a copy of the positions array shifted by one event</span>
     <span class="c1"># This will give us the previous event position for each event</span>
@@ -552,7 +553,7 @@
     <span class="c1"># Create a mask for valid time differences</span>
     <span class="c1"># A time difference is valid if both the current and next positions are valid events</span>
     <span class="c1"># and the current event index is less than the event count - 1 (to exclude the last event)</span>
-    <span class="n">event_indices</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">da_positions</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s1">&#39;event&#39;</span><span class="p">]),</span> <span class="n">dims</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;event&#39;</span><span class="p">])</span>
+    <span class="n">event_indices</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">da_positions</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="s1">'event'</span><span class="p">]),</span> <span class="n">dims</span><span class="o">=</span><span class="p">[</span><span class="s1">'event'</span><span class="p">])</span>
     <span class="n">valid_diffs</span> <span class="o">=</span> <span class="p">(</span><span class="n">da_positions</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">next_positions</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">event_indices</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">event_counts</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
     
     <span class="c1"># Apply the mask to set invalid differences to NaN</span>
@@ -560,9 +561,9 @@
     
     <span class="c1"># Set attributes</span>
     <span class="n">time_diffs</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;long_name&#39;</span><span class="p">:</span> <span class="s1">&#39;Event Time Differences&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;units&#39;</span><span class="p">:</span> <span class="s1">&#39;time steps&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;description&#39;</span><span class="p">:</span> <span class="s1">&#39;Time differences between consecutive events for each location (latter - previous)&#39;</span>
+        <span class="s1">'long_name'</span><span class="p">:</span> <span class="s1">'Event Time Differences'</span><span class="p">,</span>
+        <span class="s1">'units'</span><span class="p">:</span> <span class="s1">'time steps'</span><span class="p">,</span>
+        <span class="s1">'description'</span><span class="p">:</span> <span class="s1">'Time differences between consecutive events for each location (latter - previous)'</span>
     <span class="p">}</span>
     
     <span class="k">return</span> <span class="n">time_diffs</span></div>
@@ -575,7 +576,7 @@
                                   <span class="n">diffsA</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">diffsB</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
                                   <span class="n">event_countsA</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">event_countsB</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                                   <span class="n">parallel</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate Event Synchronization between two sets of event positions.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
@@ -601,7 +602,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    xr.DataArray</span>
 <span class="sd">        Event synchronization matrix between locations A and B</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Calculate time differences if not provided</span>
     <span class="k">if</span> <span class="n">diffsA</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">diffsA</span> <span class="o">=</span> <span class="n">get_event_time_differences</span><span class="p">(</span><span class="n">positionsA</span><span class="p">)</span>
@@ -610,19 +611,19 @@
 
     <span class="c1"># First get the event counts if not provided</span>
     <span class="k">if</span> <span class="n">event_countsA</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">event_countsA</span> <span class="o">=</span> <span class="p">(</span><span class="n">positionsA</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">&#39;event&#39;</span><span class="p">)</span>
+        <span class="n">event_countsA</span> <span class="o">=</span> <span class="p">(</span><span class="n">positionsA</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">'event'</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">event_countsB</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">event_countsB</span> <span class="o">=</span> <span class="p">(</span><span class="n">positionsB</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">&#39;event&#39;</span><span class="p">)</span>
+        <span class="n">event_countsB</span> <span class="o">=</span> <span class="p">(</span><span class="n">positionsB</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">'event'</span><span class="p">)</span>
     
     <span class="c1"># Use the rename_dimensions function for positionsA and related arrays</span>
-    <span class="n">positionsA</span><span class="p">,</span> <span class="n">spatial_dimA</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">positionsA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;event&#39;</span><span class="p">])</span>
-    <span class="n">diffsA</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">diffsA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;event&#39;</span><span class="p">])</span>
-    <span class="n">event_countsA</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">event_countsA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
+    <span class="n">positionsA</span><span class="p">,</span> <span class="n">spatial_dimA</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">positionsA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">'event'</span><span class="p">])</span>
+    <span class="n">diffsA</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">diffsA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">'event'</span><span class="p">])</span>
+    <span class="n">event_countsA</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">event_countsA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'A'</span><span class="p">)</span>
     
     <span class="c1"># Use the rename_dimensions function for positionsB and related arrays</span>
-    <span class="n">positionsB</span><span class="p">,</span> <span class="n">spatial_dimB</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">positionsB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;event&#39;</span><span class="p">])</span>
-    <span class="n">diffsB</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">diffsB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;event&#39;</span><span class="p">])</span>
-    <span class="n">event_countsB</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">event_countsB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;B&#39;</span><span class="p">)</span>
+    <span class="n">positionsB</span><span class="p">,</span> <span class="n">spatial_dimB</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">positionsB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">'event'</span><span class="p">])</span>
+    <span class="n">diffsB</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">diffsB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">keep_dims</span><span class="o">=</span><span class="p">[</span><span class="s1">'event'</span><span class="p">])</span>
+    <span class="n">event_countsB</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">event_countsB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'B'</span><span class="p">)</span>
 
 
     <span class="c1"># Determine the appropriate output dtype based on the maximum possible value</span>
@@ -639,42 +640,42 @@
     <span class="k">else</span><span class="p">:</span>  <span class="c1"># For extremely large dimensions</span>
         <span class="n">output_dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span>
     
-    <span class="c1"># Use xarray&#39;s apply_ufunc to compute event synchronization</span>
+    <span class="c1"># Use xarray's apply_ufunc to compute event synchronization</span>
     <span class="n">es</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
         <span class="n">njit</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="n">parallel</span><span class="p">)(</span><span class="n">_event_sync</span><span class="p">),</span>
         <span class="n">positionsA</span><span class="p">,</span> <span class="n">positionsB</span><span class="p">,</span> <span class="n">diffsA</span><span class="p">,</span> <span class="n">diffsB</span><span class="p">,</span> <span class="n">event_countsA</span><span class="p">,</span> <span class="n">event_countsB</span><span class="p">,</span>
-        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="n">spatial_dimA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;event&#39;</span><span class="p">],</span> <span class="p">[</span><span class="n">spatial_dimB</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;event&#39;</span><span class="p">],</span> 
-                         <span class="p">[</span><span class="n">spatial_dimA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;event&#39;</span><span class="p">],</span> <span class="p">[</span><span class="n">spatial_dimB</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;event&#39;</span><span class="p">],</span> 
+        <span class="n">input_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="n">spatial_dimA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'event'</span><span class="p">],</span> <span class="p">[</span><span class="n">spatial_dimB</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'event'</span><span class="p">],</span> 
+                         <span class="p">[</span><span class="n">spatial_dimA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'event'</span><span class="p">],</span> <span class="p">[</span><span class="n">spatial_dimB</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'event'</span><span class="p">],</span> 
                          <span class="p">[</span><span class="n">spatial_dimA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="n">spatial_dimB</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]],</span>
         <span class="n">output_core_dims</span><span class="o">=</span><span class="p">[[</span><span class="n">spatial_dimA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">spatial_dimB</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]],</span>
         <span class="n">vectorize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;parallelized&#39;</span><span class="p">,</span>
-        <span class="n">dask_gufunc_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;allow_rechunk&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="n">dask</span><span class="o">=</span><span class="s1">'parallelized'</span><span class="p">,</span>
+        <span class="n">dask_gufunc_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"allow_rechunk"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
         <span class="n">output_dtypes</span><span class="o">=</span><span class="p">[</span><span class="n">output_dtype</span><span class="p">],</span>
-        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;tm&#39;</span><span class="p">:</span> <span class="n">tm</span><span class="p">,</span> <span class="s1">&#39;output_dtype&#39;</span><span class="p">:</span> <span class="n">output_dtype</span><span class="p">}</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'tm'</span><span class="p">:</span> <span class="n">tm</span><span class="p">,</span> <span class="s1">'output_dtype'</span><span class="p">:</span> <span class="n">output_dtype</span><span class="p">}</span>
     <span class="p">)</span>
     
     <span class="c1"># Add metadata to the result</span>
     <span class="n">es</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-        <span class="s1">&#39;long_name&#39;</span><span class="p">:</span> <span class="s1">&#39;Event Synchronization&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;units&#39;</span><span class="p">:</span> <span class="s1">&#39;count&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;description&#39;</span><span class="p">:</span> <span class="s1">&#39;Number of synchronized events between locations A and B&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;tau_max&#39;</span><span class="p">:</span> <span class="n">tm</span><span class="p">,</span>
-        <span class="s1">&#39;output_dtype&#39;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_dtype</span><span class="p">)</span>
+        <span class="s1">'long_name'</span><span class="p">:</span> <span class="s1">'Event Synchronization'</span><span class="p">,</span>
+        <span class="s1">'units'</span><span class="p">:</span> <span class="s1">'count'</span><span class="p">,</span>
+        <span class="s1">'description'</span><span class="p">:</span> <span class="s1">'Number of synchronized events between locations A and B'</span><span class="p">,</span>
+        <span class="s1">'tau_max'</span><span class="p">:</span> <span class="n">tm</span><span class="p">,</span>
+        <span class="s1">'output_dtype'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_dtype</span><span class="p">)</span>
     <span class="p">})</span>
     
     <span class="k">return</span> <span class="n">es</span></div>
 
 
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd"># Null Model for Event Synchronization</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="c1"># @njit(parallel=True) # inline parallel by njit</span>
 <div class="viewcode-block" id="_event_sync_null">
 <a class="viewcode-back" href="../../api/generated/dominosee.es._event_sync_null.html#dominosee.es._event_sync_null">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">_event_sync_null</span><span class="p">(</span><span class="n">time_indice</span><span class="p">,</span> <span class="n">noeA</span><span class="p">,</span> <span class="n">noeB</span><span class="p">,</span> <span class="n">tm</span><span class="p">,</span> <span class="n">samples</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculates event synchronization using permutation tests based on actual time indices</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters:</span>
@@ -694,8 +695,8 @@
 <span class="sd">    --------</span>
 <span class="sd">    cor : array</span>
 <span class="sd">        Array of synchronization values from permutations</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">cor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;int&#39;</span><span class="p">)</span>  <span class="c1"># Null Model: 2000 samples</span>
+<span class="sd">    """</span>
+    <span class="n">cor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int'</span><span class="p">)</span>  <span class="c1"># Null Model: 2000 samples</span>
     <span class="k">if</span> <span class="n">noeA</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">noeB</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_indice</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">cor</span>
     
@@ -745,7 +746,7 @@
 <a class="viewcode-back" href="../../api/generated/dominosee.es.create_null_model_from_indices.html#dominosee.es.create_null_model_from_indices">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">create_null_model_from_indices</span><span class="p">(</span><span class="n">da_timeIndex</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">tm</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">max_events</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> 
                                    <span class="n">significances</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">],</span> <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">min_es</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parallel</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Creates a null model for event synchronization based on actual time indices</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters:</span>
@@ -770,7 +771,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    da_critical_values : xr.DataArray</span>
 <span class="sd">        List of arrays containing critical values for event synchronizations</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># import time</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
     
@@ -786,17 +787,17 @@
         <span class="k">elif</span> <span class="n">max_events</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">max_events_A</span><span class="p">,</span> <span class="n">max_events_B</span> <span class="o">=</span> <span class="n">max_events</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;If max_events is a numpy array, it must have one or two elements&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"If max_events is a numpy array, it must have one or two elements"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_events</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">max_events</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
         <span class="n">max_events_A</span><span class="p">,</span> <span class="n">max_events_B</span> <span class="o">=</span> <span class="n">max_events</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;max_events must be either an int or a tuple of two ints&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_events must be either an int or a tuple of two ints"</span><span class="p">)</span>
     
     <span class="c1"># Initialize results array</span>
-    <span class="n">critical_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">max_events_A</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_events_B</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sigs</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;int&#39;</span><span class="p">)</span>
+    <span class="n">critical_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">max_events_A</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_events_B</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sigs</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int'</span><span class="p">)</span>
     <span class="n">freq</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">infer_freq</span><span class="p">(</span><span class="n">da_timeIndex</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">freq</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;MS&quot;</span><span class="p">,</span> <span class="s2">&quot;ME&quot;</span><span class="p">]:</span> 
-        <span class="n">freq</span> <span class="o">=</span> <span class="s2">&quot;M&quot;</span>
+    <span class="k">if</span> <span class="n">freq</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"MS"</span><span class="p">,</span> <span class="s2">"ME"</span><span class="p">]:</span> 
+        <span class="n">freq</span> <span class="o">=</span> <span class="s2">"M"</span>
     <span class="n">time_indice</span> <span class="o">=</span> <span class="n">_DataArrayTime_to_timeindex</span><span class="p">(</span><span class="n">da_timeIndex</span><span class="p">,</span> <span class="n">da_timeIndex</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">freq</span><span class="p">)</span>
 
     <span class="c1"># base_time = time.perf_counter()</span>
@@ -813,10 +814,10 @@
             <span class="c1"># Calculate significance thresholds</span>
             <span class="n">critical_values</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">scoreatpercentile</span><span class="p">(</span><span class="n">cor</span><span class="p">,</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">sigs</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
             
-            <span class="c1"># print(f&quot;Processed: events A={i}, events B={j}, threshold={critical_values[i, j, 0]}&quot;)</span>
+            <span class="c1"># print(f"Processed: events A={i}, events B={j}, threshold={critical_values[i, j, 0]}")</span>
         
         <span class="c1"># all_time.append(time.perf_counter() - base_time)</span>
-        <span class="c1"># print(f&quot;Completed events A={i}, time elapsed={all_time[-1]:.2f}s&quot;)</span>
+        <span class="c1"># print(f"Completed events A={i}, time elapsed={all_time[-1]:.2f}s")</span>
     
     <span class="c1"># Mirror the matrix for symmetry</span>
     <span class="k">for</span> <span class="n">nsig</span><span class="p">,</span> <span class="n">sig</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sigs</span><span class="p">):</span>
@@ -827,14 +828,14 @@
         <span class="n">critical_values</span><span class="p">[</span><span class="n">critical_values</span> <span class="o">&lt;</span> <span class="n">min_es</span><span class="p">]</span> <span class="o">=</span> <span class="n">min_es</span>
     
     <span class="n">da_critical_values</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span><span class="n">critical_values</span><span class="p">,</span> 
-                                      <span class="n">dims</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;noeA&quot;</span><span class="p">,</span> <span class="s2">&quot;noeB&quot;</span><span class="p">,</span> <span class="s2">&quot;significance&quot;</span><span class="p">],</span> 
-                                      <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;noeA&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">max_events_A</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;noeB&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">max_events_B</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;significance&quot;</span><span class="p">:</span> <span class="n">sigs</span><span class="p">})</span>
+                                      <span class="n">dims</span><span class="o">=</span><span class="p">[</span><span class="s2">"noeA"</span><span class="p">,</span> <span class="s2">"noeB"</span><span class="p">,</span> <span class="s2">"significance"</span><span class="p">],</span> 
+                                      <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s2">"noeA"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">max_events_A</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"noeB"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">max_events_B</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"significance"</span><span class="p">:</span> <span class="n">sigs</span><span class="p">})</span>
     <span class="c1"># add time information</span>
     <span class="c1"># da_critical_values = da_critical_values.assign_coords(time=da_timeIndex.time) # TODO: record time info</span>
-    <span class="n">da_critical_values</span> <span class="o">=</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">assign_attrs</span><span class="p">({</span><span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Event synchronization null model for pairs of number of events&quot;</span><span class="p">,</span>
-                                                          <span class="s2">&quot;tau_max&quot;</span><span class="p">:</span> <span class="n">tm</span><span class="p">,</span>
-                                                          <span class="s2">&quot;max_events&quot;</span><span class="p">:</span> <span class="n">max_events</span><span class="p">,</span>
-                                                          <span class="s2">&quot;min_es&quot;</span><span class="p">:</span> <span class="n">min_es</span><span class="p">,</span>
+    <span class="n">da_critical_values</span> <span class="o">=</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">assign_attrs</span><span class="p">({</span><span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Event synchronization null model for pairs of number of events"</span><span class="p">,</span>
+                                                          <span class="s2">"tau_max"</span><span class="p">:</span> <span class="n">tm</span><span class="p">,</span>
+                                                          <span class="s2">"max_events"</span><span class="p">:</span> <span class="n">max_events</span><span class="p">,</span>
+                                                          <span class="s2">"min_es"</span><span class="p">:</span> <span class="n">min_es</span><span class="p">,</span>
                                                           <span class="p">})</span>
     
     <span class="k">return</span> <span class="n">da_critical_values</span></div>
@@ -846,20 +847,20 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">convert_null_model_for_locations</span><span class="p">(</span><span class="n">da_critical_values</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">da_evN_locA</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">da_evN_locB</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> 
                                      <span class="n">sig</span><span class="p">:</span> <span class="nb">float</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
     <span class="c1"># rename dimension of da_evN_locA and da_evN_locB</span>
-    <span class="n">da_evN_locA</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">da_evN_locA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">)</span>
-    <span class="n">da_evN_locB</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">da_evN_locB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;B&#39;</span><span class="p">)</span>
+    <span class="n">da_evN_locA</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">da_evN_locA</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'A'</span><span class="p">)</span>
+    <span class="n">da_evN_locB</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rename_dimensions</span><span class="p">(</span><span class="n">da_evN_locB</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'B'</span><span class="p">)</span>
     
     <span class="k">if</span> <span class="n">sig</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s2">&quot;significance&quot;</span> <span class="ow">in</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">dims</span> <span class="ow">and</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;significance&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">sig</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">da_critical_values</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;significance&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+        <span class="k">if</span> <span class="s2">"significance"</span> <span class="ow">in</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">dims</span> <span class="ow">and</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"significance"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">sig</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">da_critical_values</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">"significance"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;sig must be specified&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sig must be specified"</span><span class="p">)</span>
     
     <span class="n">da_null</span> <span class="o">=</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">noeA</span><span class="o">=</span><span class="n">da_evN_locA</span><span class="p">,</span> <span class="n">noeB</span><span class="o">=</span><span class="n">da_evN_locB</span><span class="p">,</span> <span class="n">significance</span><span class="o">=</span><span class="n">sig</span><span class="p">)</span>
-    <span class="n">da_null</span> <span class="o">=</span> <span class="n">da_null</span><span class="o">.</span><span class="n">assign_attrs</span><span class="p">({</span><span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Event synchronization null model for pairs of locations&quot;</span><span class="p">,</span>
-                                    <span class="s2">&quot;tau_max&quot;</span><span class="p">:</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;tau_max&quot;</span><span class="p">],</span>
-                                    <span class="s2">&quot;max_events&quot;</span><span class="p">:</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;max_events&quot;</span><span class="p">],</span>
-                                    <span class="s2">&quot;min_es&quot;</span><span class="p">:</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;min_es&quot;</span><span class="p">],</span>
+    <span class="n">da_null</span> <span class="o">=</span> <span class="n">da_null</span><span class="o">.</span><span class="n">assign_attrs</span><span class="p">({</span><span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Event synchronization null model for pairs of locations"</span><span class="p">,</span>
+                                    <span class="s2">"tau_max"</span><span class="p">:</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"tau_max"</span><span class="p">],</span>
+                                    <span class="s2">"max_events"</span><span class="p">:</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"max_events"</span><span class="p">],</span>
+                                    <span class="s2">"min_es"</span><span class="p">:</span> <span class="n">da_critical_values</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"min_es"</span><span class="p">],</span>
                                     <span class="p">})</span>
     <span class="k">return</span> <span class="n">da_null</span></div>
 
@@ -903,15 +904,15 @@
     </aside>
   </div>
 </div><script src="../../_static/documentation_options.js?v=9e72d6e9"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=30646c52"></script>
     <script src="../../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     </body>
 </html>

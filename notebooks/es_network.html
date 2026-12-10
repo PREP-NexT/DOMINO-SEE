@@ -15,14 +15,15 @@
         <link rel="prefetch" href="../_static/logo.png" as="image">
         <link rel="prefetch" href="../_static/logo_dark.png" as="image">
 
-    <link rel="shortcut icon" href="../_static/favicon.svg"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Event Synchronization (ES) networks - DOMINO-SEE Documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2d9f40ca" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=65f81627" />
@@ -372,7 +373,7 @@
 <span class="c1"># Create coordinates</span>
 <span class="n">lats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">nx_demo</span><span class="p">)</span>
 <span class="n">lons</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">180</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="n">ny_demo</span><span class="p">)</span>
-<span class="n">times</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">&quot;1950-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="n">nt_demo</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
+<span class="n">times</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"1950-01-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="n">nt_demo</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"D"</span><span class="p">)</span>
 
 <span class="c1"># Create standard normal data for SPI values (mean=0, std=1)</span>
 <span class="n">spi_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">nx_demo</span><span class="p">,</span> <span class="n">ny_demo</span><span class="p">,</span> <span class="n">nt_demo</span><span class="p">))</span>  <span class="c1"># Standard normal distribution</span>
@@ -380,12 +381,12 @@
 <span class="c1"># Create xarray Dataset</span>
 <span class="n">spi</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span>
     <span class="n">data_vars</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;SPI1&quot;</span><span class="p">:</span> <span class="p">([</span><span class="s2">&quot;lat&quot;</span><span class="p">,</span> <span class="s2">&quot;lon&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">],</span> <span class="n">spi_data</span><span class="p">)</span>
+        <span class="s2">"SPI1"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">],</span> <span class="n">spi_data</span><span class="p">)</span>
     <span class="p">},</span>
     <span class="n">coords</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="n">lats</span><span class="p">,</span>
-        <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="n">lons</span><span class="p">,</span>
-        <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="n">times</span>
+        <span class="s2">"lat"</span><span class="p">:</span> <span class="n">lats</span><span class="p">,</span>
+        <span class="s2">"lon"</span><span class="p">:</span> <span class="n">lons</span><span class="p">,</span>
+        <span class="s2">"time"</span><span class="p">:</span> <span class="n">times</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
@@ -857,7 +858,7 @@ Data variables:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dominosee.eventorize</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_event</span>
-<span class="n">da_burst</span> <span class="o">=</span> <span class="n">get_event</span><span class="p">(</span><span class="n">spi</span><span class="o">.</span><span class="n">SPI1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">extreme</span><span class="o">=</span><span class="s2">&quot;below&quot;</span><span class="p">,</span> <span class="n">event_name</span><span class="o">=</span><span class="s2">&quot;drought&quot;</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="s2">&quot;start&quot;</span><span class="p">,</span> <span class="n">select_period</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">da_burst</span> <span class="o">=</span> <span class="n">get_event</span><span class="p">(</span><span class="n">spi</span><span class="o">.</span><span class="n">SPI1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">extreme</span><span class="o">=</span><span class="s2">"below"</span><span class="p">,</span> <span class="n">event_name</span><span class="o">=</span><span class="s2">"drought"</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">select_period</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">da_burst</span>
 </pre></div>
 </div>
@@ -2347,7 +2348,7 @@ Attributes:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dominosee.es</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_null_model_from_indices</span>
-<span class="n">da_cvalues</span> <span class="o">=</span> <span class="n">create_null_model_from_indices</span><span class="p">(</span><span class="n">spi</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">tm</span><span class="o">=</span><span class="n">da_es</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;tau_max&quot;</span><span class="p">],</span>
+<span class="n">da_cvalues</span> <span class="o">=</span> <span class="n">create_null_model_from_indices</span><span class="p">(</span><span class="n">spi</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">tm</span><span class="o">=</span><span class="n">da_es</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"tau_max"</span><span class="p">],</span>
                                             <span class="n">max_events</span><span class="o">=</span><span class="n">da_burst_ep</span><span class="o">.</span><span class="n">event_count</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">significances</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 <span class="n">da_cvalues</span>
 </pre></div>
@@ -3373,7 +3374,7 @@ Attributes:
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dominosee.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_link_from_critical_values</span>
 
-<span class="n">da_link</span> <span class="o">=</span> <span class="n">get_link_from_critical_values</span><span class="p">(</span><span class="n">da_es</span><span class="p">,</span> <span class="n">da_null</span><span class="p">,</span> <span class="n">rule</span><span class="o">=</span><span class="s2">&quot;greater&quot;</span><span class="p">)</span>
+<span class="n">da_link</span> <span class="o">=</span> <span class="n">get_link_from_critical_values</span><span class="p">(</span><span class="n">da_es</span><span class="p">,</span> <span class="n">da_null</span><span class="p">,</span> <span class="n">rule</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
 <span class="n">da_link</span>
 </pre></div>
 </div>
@@ -3926,7 +3927,7 @@ Coordinates:
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The network density is </span><span class="si">{</span><span class="n">da_link</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="o">/</span><span class="n">da_link</span><span class="o">.</span><span class="n">size</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%.&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The network density is </span><span class="si">{</span><span class="n">da_link</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="o">/</span><span class="n">da_link</span><span class="o">.</span><span class="n">size</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -4021,17 +4022,17 @@ The network density is 82.36%.
     </aside>
   </div>
 </div><script src="../_static/documentation_options.js?v=9e72d6e9"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

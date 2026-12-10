@@ -15,14 +15,15 @@
         <link rel="prefetch" href="../_static/logo.png" as="image">
         <link rel="prefetch" href="../_static/logo_dark.png" as="image">
 
-    <link rel="shortcut icon" href="../_static/favicon.svg"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/favicon.svg"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Advanced Usage - DOMINO-SEE Documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=65f81627" />
     <link rel="stylesheet" type="text/css" href="../_static/css/notebook.css?v=d56e5f91" />
@@ -344,23 +345,23 @@
 <span class="c1"># Convert to xarray DataArray with dask backend</span>
 <span class="n">times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="n">events</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-<span class="n">locations</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;loc_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])]</span>
+<span class="n">locations</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'loc_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])]</span>
 
 <span class="n">da_large</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
     <span class="n">data</span><span class="p">,</span>
-    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;time&#39;</span><span class="p">,</span> <span class="s1">&#39;event&#39;</span><span class="p">,</span> <span class="s1">&#39;location&#39;</span><span class="p">),</span>
+    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s1">'time'</span><span class="p">,</span> <span class="s1">'event'</span><span class="p">,</span> <span class="s1">'location'</span><span class="p">),</span>
     <span class="n">coords</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="n">times</span><span class="p">,</span>
-        <span class="s1">&#39;event&#39;</span><span class="p">:</span> <span class="n">events</span><span class="p">,</span>
-        <span class="s1">&#39;location&#39;</span><span class="p">:</span> <span class="n">locations</span>
+        <span class="s1">'time'</span><span class="p">:</span> <span class="n">times</span><span class="p">,</span>
+        <span class="s1">'event'</span><span class="p">:</span> <span class="n">events</span><span class="p">,</span>
+        <span class="s1">'location'</span><span class="p">:</span> <span class="n">locations</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="c1"># Create duration array</span>
 <span class="n">durations</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
     <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
-    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;event&#39;</span><span class="p">),</span>
-    <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;event&#39;</span><span class="p">:</span> <span class="n">events</span><span class="p">}</span>
+    <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s1">'event'</span><span class="p">),</span>
+    <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s1">'event'</span><span class="p">:</span> <span class="n">events</span><span class="p">}</span>
 <span class="p">)</span>
 
 <span class="c1"># Apply function with dask backend - computation is done lazily</span>
@@ -384,25 +385,25 @@
 <span class="c1"># Note: this is example code and should be adjusted based on your actual API</span>
 
 <span class="c1"># Define input file and output directory</span>
-<span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;large_climate_data.nc&quot;</span>
-<span class="n">output_dir</span> <span class="o">=</span> <span class="s2">&quot;processed_blocks/&quot;</span>
+<span class="n">input_file</span> <span class="o">=</span> <span class="s2">"large_climate_data.nc"</span>
+<span class="n">output_dir</span> <span class="o">=</span> <span class="s2">"processed_blocks/"</span>
 
 <span class="c1"># Define the block size (e.g., 5x5 degree grid cells)</span>
-<span class="n">block_size</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;lat&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;lon&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+<span class="n">block_size</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'lat'</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">'lon'</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
 
 <span class="c1"># Create blocks</span>
 <span class="n">blocks</span> <span class="o">=</span> <span class="n">blocking</span><span class="o">.</span><span class="n">create_blocks</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">block_size</span><span class="p">)</span>
 
 <span class="c1"># Process each block separately</span>
 <span class="k">for</span> <span class="n">block_id</span><span class="p">,</span> <span class="n">block_info</span> <span class="ow">in</span> <span class="n">blocks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="c1"># Load this block&#39;s data</span>
+    <span class="c1"># Load this block's data</span>
     <span class="n">block_data</span> <span class="o">=</span> <span class="n">blocking</span><span class="o">.</span><span class="n">load_block</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">block_info</span><span class="p">)</span>
 
     <span class="c1"># Process this block</span>
     <span class="n">processed_data</span> <span class="o">=</span> <span class="n">process_block</span><span class="p">(</span><span class="n">block_data</span><span class="p">)</span>
 
     <span class="c1"># Save the processed block</span>
-    <span class="n">blocking</span><span class="o">.</span><span class="n">save_block</span><span class="p">(</span><span class="n">processed_data</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/block_</span><span class="si">{</span><span class="n">block_id</span><span class="si">}</span><span class="s2">.nc&quot;</span><span class="p">)</span>
+    <span class="n">blocking</span><span class="o">.</span><span class="n">save_block</span><span class="p">(</span><span class="n">processed_data</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/block_</span><span class="si">{</span><span class="n">block_id</span><span class="si">}</span><span class="s2">.nc"</span><span class="p">)</span>
 
 <span class="c1"># Optionally merge blocks back together</span>
 <span class="n">merged_result</span> <span class="o">=</span> <span class="n">blocking</span><span class="o">.</span><span class="n">merge_blocks</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
@@ -413,7 +414,7 @@
 <h2>Memory Optimization<a class="headerlink" href="#memory-optimization" title="Link to this heading">¶</a></h2>
 <p>When working with large datasets, memory optimization is crucial:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use chunking strategies for optimal memory usage</span>
-<span class="n">optimal_chunks</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="s1">&#39;event&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;location&#39;</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
+<span class="n">optimal_chunks</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'time'</span><span class="p">:</span> <span class="s1">'auto'</span><span class="p">,</span> <span class="s1">'event'</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'location'</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
 
 <span class="c1"># Rechunk an existing dask array for better performance</span>
 <span class="n">rechunked_data</span> <span class="o">=</span> <span class="n">da_large</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="n">optimal_chunks</span><span class="p">)</span>
@@ -428,7 +429,7 @@
 <span class="n">result</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">apply_ufunc</span><span class="p">(</span>
     <span class="n">memory_efficient_function</span><span class="p">,</span>
     <span class="n">data</span><span class="p">,</span>
-    <span class="n">dask</span><span class="o">=</span><span class="s1">&#39;allowed&#39;</span><span class="p">,</span>
+    <span class="n">dask</span><span class="o">=</span><span class="s1">'allowed'</span><span class="p">,</span>
     <span class="n">output_dtypes</span><span class="o">=</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
 <span class="p">)</span>
 </pre></div>
@@ -441,9 +442,9 @@
 
 <span class="c1"># Set up a dask client for an HPC cluster</span>
 <span class="c1"># Adjust based on your specific cluster setup</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">scheduler_file</span><span class="o">=</span><span class="s1">&#39;scheduler.json&#39;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">scheduler_file</span><span class="o">=</span><span class="s1">'scheduler.json'</span><span class="p">)</span>
 
-<span class="c1"># Now operations will use the cluster&#39;s resources</span>
+<span class="c1"># Now operations will use the cluster's resources</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">select_first_period_xr</span><span class="p">(</span><span class="n">da_large</span><span class="p">,</span> <span class="n">durations</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 
 <span class="c1"># You can monitor the computation progress</span>
@@ -460,7 +461,7 @@
 <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">select_first_period_xr</span><span class="p">(</span><span class="n">da_large</span><span class="p">,</span> <span class="n">durations</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Computation took </span><span class="si">{</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Computation took </span><span class="si">{</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
 
 <span class="c1"># More detailed profiling with dask</span>
 <span class="k">with</span> <span class="n">dask</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">ProgressBar</span><span class="p">():</span>
@@ -539,15 +540,15 @@
     </aside>
   </div>
 </div><script src="../_static/documentation_options.js?v=9e72d6e9"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     </body>
 </html>
