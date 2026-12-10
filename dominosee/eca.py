@@ -14,20 +14,20 @@ def _eca_trigger(b1, b2wr, KRtrig):
 
 @njit(parallel=True)
 def _eca_precursors_pair_njit(b1w, b2):
-    result = np.zeros((b2.shape[0], b1w.shape[0]), dtype=np.uint16)
-    m = b2.shape[0]     # 第一数组的第一维
-    l = b1w.shape[0]    # 第二数组的第一维
-    
+    result = np.zeros((b1w.shape[0], b2.shape[0]), dtype=np.uint16)
+    m = b1w.shape[0]    # locations A (rows)
+    l = b2.shape[0]     # locations B (columns)
+
     for i in prange(m):
         for j in range(l):
-            result[i, j] = np.sum(b2[i, :] & b1w[j, :])
+            result[i, j] = np.sum(b1w[i, :] & b2[j, :])
     return result
 
 @njit(parallel=True)
 def _eca_triggers_pair_njit(b1, b2wr):
     result = np.zeros((b1.shape[0], b2wr.shape[0]), dtype=np.uint16)
-    m = b1.shape[0]      # 第一数组的第一维
-    l = b2wr.shape[0]    # 第二数组的第一维
+    m = b1.shape[0]      # locations A (rows)
+    l = b2wr.shape[0]    # locations B (columns)
     
     for i in prange(m):
         for j in range(l):
@@ -58,7 +58,8 @@ def _forward_window(time_series, delt=2, sym=True, tau=0):
     Notes
     -----
     This function creates a window used for calculating precursors in ECA.
-    It performs a convolution operation followed by thresholding.
+    ``result[t]`` is True if the series has an event in ``[t-tau-delt, t-tau]``
+    (``[t-tau-delt, t-tau+delt]`` if ``sym``), clipped to the record.
     """
     # Input validation
     time_series = np.asarray(time_series)
@@ -68,22 +69,11 @@ def _forward_window(time_series, delt=2, sym=True, tau=0):
         raise ValueError("delay must be non-negative")
     if delt < 0:
         raise ValueError("delt must be non-negative")
-        
-    # Create window
-    window = np.ones((1 + 1 * sym) * delt + 1)
-    
-    # Apply window
-    if delt == 0:
-        result = time_series.copy()
-    else:
-        result = (np.convolve(time_series, window)[sym*delt:-delt] >= 0.5)
-    
-    # Apply delay
-    if tau > 0:
-        result = np.roll(result, tau)
-        result[:tau] = False
-        
-    return result
+
+    # delay first (zero-padded), then window, so windows reaching outside the record are clipped
+    delayed = np.concatenate([np.zeros(tau, dtype=time_series.dtype), time_series])
+    counts = np.convolve(delayed, np.ones((1 + sym) * delt + 1))
+    return counts[sym * delt : sym * delt + time_series.size] >= 0.5
 
 def _backward_window(time_series, delt=2, sym=True, tau=0):
     """
@@ -108,34 +98,11 @@ def _backward_window(time_series, delt=2, sym=True, tau=0):
     Notes
     -----
     This function creates a window used for calculating triggers in ECA.
-    If symmetric=True, it's the same as forward_window, otherwise it uses
-    a different slice of the convolution.
+    ``result[t]`` is True if the series has an event in ``[t+tau, t+tau+delt]``
+    (``[t+tau-delt, t+tau+delt]`` if ``sym``), clipped to the record:
+    the time-mirror of the forward window.
     """
-    # Input validation
-    time_series = np.asarray(time_series)
-    if time_series.ndim != 1:
-        raise ValueError("time_series must be a 1D array")
-    if tau < 0:
-        raise ValueError("tau must be non-negative")
-    if delt < 0:
-        raise ValueError("delt must be non-negative")
-    
-    # If symmetric, we can reuse the forward window logic
-    if sym:
-        result = _forward_window(time_series, delt, sym, tau)
-    else:
-        # Create window
-        window = np.ones(delt + 1)
-        
-        # Apply window with different slicing
-        result = (np.convolve(time_series, window)[delt:] >= 0.5)
-    
-    # Apply delay in opposite direction for backward window
-    if tau > 0:
-        result = np.roll(result, -tau)
-        result[-tau:] = False
-        
-    return result
+    return _forward_window(np.asarray(time_series)[::-1], delt, sym, tau)[::-1]
 
 # Keep the original function for backward compatibility
 def eca_window_legacy(b, delt=2, sym=True, tau=0):
@@ -190,21 +157,21 @@ def get_eca_precursor(eventA_precursor_window: xr.DataArray, eventB: xr.DataArra
                           "eca_params": eca_params}
     return da_precursor
 
-def get_eca_trigger(eventA_trigger_window: xr.DataArray, eventB: xr.DataArray, func="njit") -> xr.DataArray:
-    # if long_name of eventA_trigger_window is not "Trigger Window", raise ValueError
-    if eventA_trigger_window.attrs["long_name"] != "Trigger Window":
-        raise ValueError("long_name of eventA_trigger_window must be 'Trigger Window'")
+def get_eca_trigger(eventA: xr.DataArray, eventB_trigger_window: xr.DataArray, func="njit") -> xr.DataArray:
+    # trigger: events in A followed by events in B, so the window is built on B
+    if eventB_trigger_window.attrs["long_name"] != "Trigger Window":
+        raise ValueError("long_name of eventB_trigger_window must be 'Trigger Window'")
     else:
-        eca_params = eventA_trigger_window.attrs["eca_params"]
+        eca_params = eventB_trigger_window.attrs["eca_params"]
 
     # append spatial dimension with location order A => B
-    eventB = eventB.rename({var: f"{var}B" for var in np.setdiff1d(eventB.dims, "time")})
-    spatial_dimB = np.setdiff1d(eventB.dims, "time")
-    eventA_trigger_window = eventA_trigger_window.rename({var: f"{var}A" for var in np.setdiff1d(eventA_trigger_window.dims, "time")})
-    spatial_dimA = np.setdiff1d(eventA_trigger_window.dims, "time") 
+    eventB_trigger_window = eventB_trigger_window.rename({var: f"{var}B" for var in np.setdiff1d(eventB_trigger_window.dims, "time")})
+    spatial_dimB = np.setdiff1d(eventB_trigger_window.dims, "time")
+    eventA = eventA.rename({var: f"{var}A" for var in np.setdiff1d(eventA.dims, "time")})
+    spatial_dimA = np.setdiff1d(eventA.dims, "time")
 
     if func == "njit":
-        da_trigger = xr.apply_ufunc(_eca_triggers_pair_njit, eventA_trigger_window, eventB, 
+        da_trigger = xr.apply_ufunc(_eca_triggers_pair_njit, eventA, eventB_trigger_window,
                                       vectorize=True,
                                       input_core_dims=[[spatial_dimA[-1], "time"], [spatial_dimB[-1], "time"]], 
                                       output_core_dims=[[spatial_dimA[-1], spatial_dimB[-1]]],
@@ -213,7 +180,7 @@ def get_eca_trigger(eventA_trigger_window: xr.DataArray, eventB: xr.DataArray, f
                                       output_dtypes=[np.uint16],
                                       )
     else:
-        da_trigger = xr.apply_ufunc(_eca_trigger, eventA_trigger_window, eventB, 
+        da_trigger = xr.apply_ufunc(_eca_trigger, eventA, eventB_trigger_window,
                                       vectorize=False,
                                       input_core_dims=[["time"], ["time"]], output_core_dims=[[]],  
                                       dask="parallelized",) 
@@ -272,17 +239,17 @@ def get_eca_trigger_from_events(eventA: xr.DataArray, eventB: xr.DataArray, delt
     func : str, optional
         Function to use for calculation - "njit" for numba optimized, or "guvectorize" for gufunc, by default "njit"
     """
-    # get trigger window
-    eventA_trigger_window = get_eca_trigger_window(eventA, delt, sym, tau)
+    # get trigger window (on B: A events followed by B events)
+    eventB_trigger_window = get_eca_trigger_window(eventB, delt, sym, tau)
     # get trigger
-    da_trigger = get_eca_trigger(eventA_trigger_window, eventB, func)
+    da_trigger = get_eca_trigger(eventA, eventB_trigger_window, func)
     return da_trigger
 
 def get_eca_precursor_confidence(precursor: xr.DataArray, eventA: xr.DataArray, eventB: xr.DataArray, 
                                   min_eventnum: int=2) -> xr.DataArray:
     # get eca_params from precursor
     eca_params = json.loads(precursor.attrs["eca_params"])
-    TOL = eca_params["delt"] * eca_params["sym"] + 1
+    TOL = (1 + eca_params["sym"]) * eca_params["delt"] + 1
     tau = eca_params["tau"]
     T = eventA.sizes["time"] # examine 
 
@@ -311,7 +278,7 @@ def get_eca_trigger_confidence(trigger: xr.DataArray, eventA: xr.DataArray, even
                                min_eventnum: int=2) -> xr.DataArray:
     # get eca_params from trigger
     eca_params = json.loads(trigger.attrs["eca_params"])
-    TOL = eca_params["delt"] * eca_params["sym"] + 1
+    TOL = (1 + eca_params["sym"]) * eca_params["delt"] + 1
     tau = eca_params["tau"]
     T = eventA.sizes["time"] # examine 
     
@@ -451,12 +418,13 @@ Legacy stack-style calculation
 """
 Confidence calculation
 """
+# confidence = 1 - p, with p = P(K >= k) (Donges et al. 2016, Eq. 3-4); "- 1.0" also avoids uint16 underflow at k=0
 def prec_confidence(kp, na, nb, TOL, T, tau):
-    return binom.cdf(kp, n=nb, p=1-(1-TOL/(T-tau))**na).astype(np.float32) #不需要reshape，xarray会自动broadcast
+    return binom.cdf(kp - 1.0, n=nb, p=1-(1-TOL/(T-tau))**na).astype(np.float32) #不需要reshape，xarray会自动broadcast
 
 
 def trig_confidence(kt, na, nb, TOL, T, tau):
-    return binom.cdf(kt, n=na, p=1-(1-TOL/(T-tau))**nb).astype(np.float32)
+    return binom.cdf(kt - 1.0, n=na, p=1-(1-TOL/(T-tau))**nb).astype(np.float32)
 
 
 def get_prec_confidence(da_prec: xr.DataArray, da_layerA: xr.DataArray, da_layerB: xr.DataArray, 
@@ -471,7 +439,7 @@ def get_prec_confidence(da_prec: xr.DataArray, da_layerA: xr.DataArray, da_layer
     da_evN_locB.indexes[f"{layer_locB}_locationB"].rename({"lat": "lat_locB", "lon": "lon_locB"}, inplace=True)
 
     eca_params = json.loads(da_prec.attrs["eca_params"])
-    TOL = eca_params["delt"] * eca_params["sym"] + 1
+    TOL = (1 + eca_params["sym"]) * eca_params["delt"] + 1
     tau = eca_params["tau"]  
     T = da_layerA.sizes["time"] # examine 
     # print(f"Calculating confidence with TOL={TOL}, tau={tau}; T={T}")
@@ -503,7 +471,7 @@ def get_trig_confidence(da_trig: xr.DataArray, da_layerA: xr.DataArray, da_layer
     da_evN_locB.indexes[f"{layer_locB}_locationB"].rename({"lat": "lat_locB", "lon": "lon_locB"}, inplace=True)
 
     eca_params = json.loads(da_trig.attrs["eca_params"])
-    TOL = eca_params["delt"] * eca_params["sym"] + 1
+    TOL = (1 + eca_params["sym"]) * eca_params["delt"] + 1
     tau = eca_params["tau"]  
     T = da_layerA.sizes["time"] # examine 
     # print(f"Calculating confidence with TOL={TOL}, tau={tau}; T={T}")

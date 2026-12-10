@@ -2,6 +2,9 @@
 tests/notebooks/dev_*.ipynb
 tests/scripts/demo_*.py
 
+# Agent configurations
+.claude
+
 # logs
 *.log
 tests/logs/
